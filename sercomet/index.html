@@ -39,7 +39,8 @@
   .hero .grid{display:grid;grid-template-columns:1fr;position:relative;z-index:2}
   .eyebrow{font-size:.82rem;letter-spacing:.32em;text-transform:uppercase;color:var(--cyan);margin-bottom:22px}
   h1{font-weight:300;font-size:clamp(3rem,9vw,7.2rem);line-height:.98;letter-spacing:-.03em}
-  h1 b{font-weight:800}
+  h1 b{font-weight:800;font-size:.85em}
+  .off{opacity:.4;cursor:not-allowed;pointer-events:none}
   .lead{max-width:520px;color:var(--muted);font-size:1.12rem;margin:28px 0 34px}
   .btns{display:flex;gap:14px;flex-wrap:wrap}
   .btn{display:inline-block;padding:14px 28px;border-radius:99px;font-weight:700;font-size:.95rem;transition:transform .15s,box-shadow .15s}
@@ -117,7 +118,7 @@
 <header>
   <div class="wrap nav">
     <a class="brand" href="#top"><img src="img/sercomet_icon.png" alt="">SerComet</a>
-    <nav><a href="#features">Features</a><a href="#computers">Computers</a><a href="https://www.youtube.com/@anteamber">YouTube</a><a class="cta" href="https://github.com/Ante1000/SerComet_transfer_tool_for_pockets">Get it</a></nav>
+    <nav><a href="#features">Features</a><a href="#computers">Computers</a><a class="off" aria-disabled="true" title="Coming soon">YouTube</a><a class="cta" href="https://github.com/Ante1000/SerComet_transfer_tool_for_pockets">Get it</a></nav>
   </div>
 </header>
 
@@ -131,7 +132,7 @@
         <div class="eyebrow">File transfer tool &middot; Windows &middot; Free</div>
         <h1>Programs<br><b class="grad">on the move. Serially.</b></h1>
         <p class="lead">SerComet moves BASIC programs between your PC and pocket computers over a serial port with a single click! Fast and convenient. Free for personal use.</p>
-        <div class="btns"><a class="btn primary" href="https://github.com/Ante1000/SerComet_transfer_tool_for_pockets">Get SerComet</a><a class="btn ghost" href="https://www.youtube.com/@anteamber">Watch on YouTube</a></div>
+        <div class="btns"><a class="btn primary" href="https://github.com/Ante1000/SerComet_transfer_tool_for_pockets">Get SerComet</a><a class="btn ghost off" aria-disabled="true" title="Coming soon">Watch on YouTube</a></div>
       </div>
     </div>
     <div class="devices">
@@ -231,6 +232,6 @@
   </div>
 </section>
 
-<footer><div class="wrap foot"><span>&copy; 2026 Alex F4VTS &middot; Free for personal, non-commercial and educational use</span><span><a href="https://github.com/Ante1000">GitHub</a> &middot; <a href="https://www.youtube.com/@anteamber">YouTube</a></span></div></footer>
+<footer><div class="wrap foot"><span>&copy; 2026 Alex F4VTS &middot; Free for personal, non-commercial and educational use</span><span><a href="https://github.com/Ante1000">GitHub</a> &middot; <a class="off" aria-disabled="true" title="Coming soon">YouTube</a></span></div></footer>
 </body>
 </html>
