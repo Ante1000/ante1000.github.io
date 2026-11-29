@@ -113,6 +113,29 @@
   footer{background:var(--ink);padding:30px 0 44px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
   .foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   footer a{color:var(--gold)}
+  /* the stars in the background: each one turns once around every 7 s (a quick spin, then a rest), the stars are shifted in time */
+  .stars polygon{transform-box:fill-box;transform-origin:center;animation:starspin 7s ease-in-out infinite}
+  .stars polygon:nth-child(2){animation-delay:-0.40s}
+  .stars polygon:nth-child(3){animation-delay:-4.10s}
+  .stars polygon:nth-child(4){animation-delay:-0.80s}
+  .stars polygon:nth-child(5){animation-delay:-4.50s}
+  .stars polygon:nth-child(6){animation-delay:-1.20s}
+  .stars polygon:nth-child(7){animation-delay:-4.90s}
+  .stars polygon:nth-child(8){animation-delay:-1.60s}
+  .stars polygon:nth-child(9){animation-delay:-5.30s}
+  .stars polygon:nth-child(10){animation-delay:-2.00s}
+  .stars polygon:nth-child(11){animation-delay:-5.70s}
+  .stars polygon:nth-child(12){animation-delay:-2.40s}
+  .stars polygon:nth-child(13){animation-delay:-6.10s}
+  .stars polygon:nth-child(14){animation-delay:-2.80s}
+  .stars polygon:nth-child(15){animation-delay:-6.50s}
+  .stars polygon:nth-child(16){animation-delay:-3.20s}
+  .stars polygon:nth-child(17){animation-delay:-6.90s}
+  .stars polygon:nth-child(18){animation-delay:-3.60s}
+  .stars polygon:nth-child(19){animation-delay:-0.30s}
+  .stars polygon:nth-child(20){animation-delay:-4.00s}
+  @keyframes starspin{0%{transform:rotate(0)}16%,100%{transform:rotate(360deg)}}
+  @media(prefers-reduced-motion:reduce){.stars polygon{animation:none}}
   /* click to enlarge: the picture opens at its original size (as far as the window allows) */
   .zoomable{cursor:zoom-in}
   #lightbox{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;background:rgba(5,8,20,.88);cursor:zoom-out;padding:12px;overflow:auto}
@@ -234,7 +257,7 @@
   <div class="wrap">
     <h2>Ready to <b class="grad">try it?</b></h2>
     <p>Downloads, instructions and the source code live on GitHub. Questions, ideas and bug reports are always welcome.</p>
-    <div class="btns" style="justify-content:center"><a class="btn primary" href="https://github.com/Ante1000/SerComet_transfer_tool_for_pockets/releases/latest">Get SerComet</a><a class="btn ghost" href="mailto:alex.f4vts@gmail.com">Contact the author</a><a class="btn ghost" href="https://ante1000.github.io/">Home page</a></div>
+    <div class="btns" style="justify-content:center"><a class="btn ghost" href="https://ante1000.github.io/">Home page</a><a class="btn primary" href="https://github.com/Ante1000/SerComet_transfer_tool_for_pockets/releases/latest">Get SerComet</a><a class="btn ghost" href="mailto:alex.f4vts@gmail.com">Contact the author</a></div>
   </div>
 </section>
 
