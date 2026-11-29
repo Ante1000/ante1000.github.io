@@ -138,6 +138,8 @@
   @media(prefers-reduced-motion:reduce){.stars polygon{animation:none}}
   /* the pictures with speech bubbles: the zones are placed in percent of the picture, the bubble shows on hover, on keyboard focus and on touch */
   .hot{position:relative}
+  .hs-src{display:none}                       /* the zones are only shown on the enlarged picture */
+  #lbwrap{position:relative;display:inline-block;line-height:0}
   .hs{position:absolute;border-radius:12px;outline:none}
   .hs::before{content:"";position:absolute;right:-5px;top:-5px;width:12px;height:12px;border-radius:50%;background:var(--cyan,#22d3ee);box-shadow:0 0 0 0 rgba(34,211,238,.7);animation:hspulse 2.4s infinite}
   .hs:hover,.hs:focus{box-shadow:0 0 0 2px rgba(255,255,255,.7)}
@@ -253,9 +255,11 @@
     </div>
     <div class="hot">
       <img src="img/pockets.jpg" alt="Pocket computers connected to SerComet">
+      <div class="hs-src">
       <span class="hs" style="left:77%;top:43.7%;width:12.3%;height:10.6%" tabindex="0"><b class="tip">Sleeping sweetly &ndash; no transfers yet. Leave it after the beep. Zzz&hellip;</b></span>
       <span class="hs" style="left:19.9%;top:34.7%;width:11.2%;height:11%" tabindex="0"><b class="tip">Let&rsquo;s have a QSO! So far only the oscilloscope answers.</b></span>
       <span class="hs" style="left:56.9%;top:35.4%;width:19.3%;height:28.7%" tabindex="0"><b class="tip">I&rsquo;m the boss and the brain here! (Don&rsquo;t tell the Sharps.)</b></span>
+      </div>
     </div>
   </div>
 </section>
@@ -277,15 +281,21 @@
 </section>
 
 <footer><div class="wrap foot"><span>&copy; 2026 Alex F4VTS &middot; Free for personal, non-commercial and educational use</span><span><a href="https://github.com/Ante1000">GitHub</a> &middot; <a class="off" aria-disabled="true" title="Coming soon">YouTube</a></span></div></footer>
-<div id="lightbox" role="dialog" aria-label="Enlarged picture"><img alt=""></div>
+<div id="lightbox" role="dialog" aria-label="Enlarged picture"><div id="lbwrap"><img alt=""></div></div>
 <script>
 (function(){
-  var box=document.getElementById('lightbox'), big=box.querySelector('img');
+  var box=document.getElementById('lightbox'), big=box.querySelector('img'), wrap=document.getElementById('lbwrap');
+  function clearZones(){var z=wrap.querySelectorAll('.hs');for(var k=0;k<z.length;k++)wrap.removeChild(z[k]);}
   var pics=document.querySelectorAll('.split img, .dev img');
-  function close(){box.classList.remove('on');big.removeAttribute('src');}
+  function close(){box.classList.remove('on');big.removeAttribute('src');clearZones();}
   for(var i=0;i<pics.length;i++){
     pics[i].classList.add('zoomable');
-    pics[i].addEventListener('click',function(){big.src=this.currentSrc||this.src;big.alt=this.alt;box.classList.add('on');});
+    pics[i].addEventListener('click',function(){
+      clearZones();
+      var src=this.parentNode.querySelector('.hs-src');          // speech bubbles belong to the enlarged picture
+      if(src){var z=src.querySelectorAll('.hs');for(var k=0;k<z.length;k++){var c=z[k].cloneNode(true);c.addEventListener('click',function(e){e.stopPropagation();});wrap.appendChild(c);}}
+      big.src=this.currentSrc||this.src;big.alt=this.alt;box.classList.add('on');
+    });
   }
   box.addEventListener('click',close);
   document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
