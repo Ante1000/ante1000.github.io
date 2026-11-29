@@ -136,6 +136,16 @@
   .stars polygon:nth-child(20){animation-delay:-4.00s}
   @keyframes starspin{0%{transform:rotate(0)}16%,100%{transform:rotate(360deg)}}
   @media(prefers-reduced-motion:reduce){.stars polygon{animation:none}}
+  /* the pictures with speech bubbles: the zones are placed in percent of the picture, the bubble shows on hover, on keyboard focus and on touch */
+  .hot{position:relative}
+  .hs{position:absolute;border-radius:12px;outline:none}
+  .hs::before{content:"";position:absolute;right:-5px;top:-5px;width:12px;height:12px;border-radius:50%;background:var(--cyan,#22d3ee);box-shadow:0 0 0 0 rgba(34,211,238,.7);animation:hspulse 2.4s infinite}
+  .hs:hover,.hs:focus{box-shadow:0 0 0 2px rgba(255,255,255,.7)}
+  .tip{position:absolute;left:50%;bottom:calc(100% + 10px);transform:translateX(-50%) translateY(4px);width:max-content;max-width:240px;padding:10px 14px;border-radius:14px;background:#fff;color:#161a2b;font:600 .84rem/1.35 inherit;text-align:left;box-shadow:0 12px 32px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;z-index:5}
+  .tip::after{content:"";position:absolute;left:50%;top:100%;margin-left:-8px;border:8px solid transparent;border-top-color:#fff}
+  .hs:hover .tip,.hs:focus .tip{opacity:1;transform:translateX(-50%) translateY(0)}
+  @keyframes hspulse{0%{box-shadow:0 0 0 0 rgba(34,211,238,.7)}70%,100%{box-shadow:0 0 0 12px rgba(34,211,238,0)}}
+  @media(prefers-reduced-motion:reduce){.hs::before{animation:none}}
   /* click to enlarge: the picture opens at its original size (as far as the window allows) */
   .zoomable{cursor:zoom-in}
   #lightbox{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;background:rgba(5,8,20,.88);cursor:zoom-out;padding:12px;overflow:auto}
@@ -241,7 +251,12 @@
       <p>Choose your computer in the Target box and SerComet sets up the right way to talk to it. Any other computers that can communicate via UART are supported.</p>
       <div class="btns"><a class="btn primary" href="https://github.com/Ante1000/SerComet_transfer_tool_for_pockets">See it on GitHub</a></div>
     </div>
-    <img src="img/pockets.jpg" alt="Pocket computers connected to SerComet">
+    <div class="hot">
+      <img src="img/pockets.jpg" alt="Pocket computers connected to SerComet">
+      <span class="hs" style="left:77%;top:43.7%;width:12.3%;height:10.6%" tabindex="0"><b class="tip">Sleeping sweetly, so no help with the transfers just yet. Please leave your program after the beep. Zzz&hellip;</b></span>
+      <span class="hs" style="left:19.9%;top:34.7%;width:11.2%;height:11%" tabindex="0"><b class="tip">Let&rsquo;s have a QSO! I&rsquo;ve been calling CQ for decades and so far only the oscilloscope has answered.</b></span>
+      <span class="hs" style="left:56.9%;top:35.4%;width:19.3%;height:28.7%" tabindex="0"><b class="tip">I&rsquo;m the boss and the brain here! The pocket computers only do what I tell them. (Please don&rsquo;t tell the Sharps.)</b></span>
+    </div>
   </div>
 </section>
 
