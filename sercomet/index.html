@@ -144,6 +144,9 @@
   .hs::before{content:"";position:absolute;right:-5px;top:-5px;width:12px;height:12px;border-radius:50%;background:var(--cyan,#22d3ee);box-shadow:0 0 0 0 rgba(34,211,238,.7);animation:hspulse 2.4s infinite}
   .tip{position:absolute;left:50%;bottom:calc(100% + 10px);transform:translateX(-50%) translateY(4px);width:max-content;max-width:260px;padding:10px 15px;border-radius:14px;background:#fff;color:#161a2b;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;font-weight:400;font-style:normal;font-size:.95rem;line-height:1.45;letter-spacing:.01em;text-align:left;box-shadow:0 12px 32px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;z-index:5}
   .tip::after{content:"";position:absolute;left:50%;top:100%;margin-left:-8px;border:8px solid transparent;border-top-color:#fff}
+  .hs.r .tip{left:auto;right:-4px;transform:translateY(4px)}
+  .hs.r:hover .tip,.hs.r:focus .tip{transform:translateY(0)}
+  .hs.r .tip::after{left:auto;right:18px;margin-left:0}
   .hs:hover .tip,.hs:focus .tip{opacity:1;transform:translateX(-50%) translateY(0);transition-delay:.5s}      /* the bubble comes 0.5 s after the pointer arrived, and goes at once */
   @keyframes hspulse{0%{box-shadow:0 0 0 0 rgba(34,211,238,.7)}70%,100%{box-shadow:0 0 0 12px rgba(34,211,238,0)}}
   @media(prefers-reduced-motion:reduce){.hs::before{animation:none}}
@@ -257,9 +260,15 @@
     <div class="hot">
       <img src="img/pockets.jpg" alt="Pocket computers connected to SerComet">
       <div class="hs-src">
-      <span class="hs" style="left:77%;top:43.7%;width:12.3%;height:10.6%" tabindex="0"><b class="tip">Sleeping sweetly &ndash; no transfers yet. Leave it after the beep. Zzz&hellip;</b></span>
-      <span class="hs" style="left:19.9%;top:34.7%;width:11.2%;height:11%" tabindex="0"><b class="tip">Let&rsquo;s have a QSO! So far only the oscilloscope answers.</b></span>
-      <span class="hs" style="left:56.9%;top:35.4%;width:19.3%;height:28.7%" tabindex="0"><b class="tip">I&rsquo;m the boss and the brain here! (Don&rsquo;t tell the Sharps.)</b></span>
+      <span class="hs" style="left:77%;top:43.7%;width:12.3%;height:10.6%" tabindex="0"><b class="tip">Sleeping sweetly, thank you. The transfer will have to wait. Zzz&hellip;</b></span>
+      <span class="hs" style="left:19.9%;top:34.7%;width:11.2%;height:11%" tabindex="0"><b class="tip">Let&rsquo;s have a QSO! Anyone? Anyone at all? Ah. Just the oscilloscope, then.</b></span>
+      <span class="hs" style="left:32.4%;top:35%;width:10.4%;height:8.6%" tabindex="0"><b class="tip">I am a Tektronix, and I am not speaking to the Yaesu.</b></span>
+      <span class="hs" style="left:56.9%;top:35.4%;width:19.3%;height:28.7%" tabindex="0"><b class="tip">Boss and brains of the operation. Naturally. (Not a word to the Sharps.)</b></span>
+      <span class="hs" style="left:47.3%;top:62.2%;width:16%;height:12.5%" tabindex="0"><b class="tip">One of the very first. Yes, I&rsquo;m older than you. No, I won&rsquo;t be taking questions.</b></span>
+      <span class="hs" style="left:12%;top:60.8%;width:16.4%;height:13.9%" tabindex="0"><b class="tip">Iconic? Oh, I wouldn&rsquo;t say that. Everybody else does.</b></span>
+      <span class="hs" style="left:5.2%;top:13%;width:13.4%;height:27%" tabindex="0"><b class="tip">The retro computing archive. Silicon never forgets. Shame about where I put the manual.</b></span>
+      <span class="hs r" style="left:94.5%;top:34%;width:5.5%;height:10.2%" tabindex="0"><b class="tip">Copernicus proved the Earth isn&rsquo;t the centre of things. Do tell the Libretto.</b></span>
+      <span class="hs r" style="left:89.3%;top:50.3%;width:10.7%;height:14.5%" tabindex="0"><b class="tip">I&rsquo;m not sure I can keep powering all this. A &ldquo;thank you&rdquo; wouldn&rsquo;t go amiss.</b></span>
       </div>
     </div>
   </div>
