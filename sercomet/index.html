@@ -153,7 +153,9 @@
   .zoomable{cursor:zoom-in}
   #lightbox{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;background:rgba(5,8,20,.88);cursor:zoom-out;padding:12px;overflow:auto}
   #lightbox.on{display:flex}
-  #lightbox img{width:auto;height:auto;max-width:96vw;max-height:94vh;border-radius:8px;box-shadow:0 20px 70px rgba(0,0,0,.7)}
+  #lightbox img{width:auto;height:auto;max-width:96vw;max-height:calc(100vh - 90px);border-radius:8px;box-shadow:0 20px 70px rgba(0,0,0,.7)}
+  #lbclose{position:absolute;right:0;bottom:100%;margin-bottom:10px;padding:6px 16px;border:1px solid rgba(255,255,255,.45);border-radius:99px;background:#f3e8cf;color:#2d2517;font:600 .82rem/1.2 "Segoe UI",system-ui,sans-serif;letter-spacing:.14em;cursor:pointer;line-height:1.2}
+  #lbclose:hover{background:#fff}
 </style>
 </head>
 <body>
@@ -295,7 +297,7 @@
 
 <footer><div class="wrap foot"><span>&copy; 2026 Alex F4VTS &middot; Free for personal, non-commercial and educational use</span><span><a href="https://github.com/Ante1000">GitHub</a> &middot; <a class="off" aria-disabled="true" title="Coming soon">YouTube</a></span></div></footer>
 <div id="zoomtip" aria-hidden="true">Click to enlarge</div>
-<div id="lightbox" role="dialog" aria-label="Enlarged picture"><div id="lbwrap"><img alt=""></div></div>
+<div id="lightbox" role="dialog" aria-label="Enlarged picture"><div id="lbwrap"><button id="lbclose" type="button">CLOSE</button><img alt=""></div></div>
 <script>
 (function(){
   var box=document.getElementById('lightbox'), big=box.querySelector('img'), wrap=document.getElementById('lbwrap'), tip=document.getElementById('zoomtip');
