@@ -27,8 +27,9 @@
   .nav nav a{margin-left:26px;font-size:.88rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
   .nav nav a:hover{color:#fff}
   .nav nav a.cta{border:1px solid var(--line);border-radius:99px;padding:8px 18px;color:#fff;background:rgba(255,255,255,.06)}
-  @media(max-width:700px){.nav nav a.home{display:inline;margin-left:14px}}
+  @media(max-width:700px){.nav nav a.cta{display:none}}          /* smartphone: no GET IT capsule */
   @media(max-width:700px){.nav nav a:not(.cta){display:none}.brand{font-size:1.8rem}.brand img{width:56px;height:56px}}
+  @media(max-width:700px){.nav nav a.home{display:inline;margin-left:14px}}
 
   /* hero */
   .hero{position:relative;min-height:880px;padding:200px 0 60px;overflow:hidden;
@@ -59,7 +60,7 @@
   .dev.b ul{list-style:none}
   .dev.b li{position:relative;padding-left:24px;margin-bottom:8px;color:#d6def5;font-size:calc(.93rem + 2pt)}
   .dev.b li::before{content:"";position:absolute;left:0;top:.4em;width:15px;height:15px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ffc83d' d='M12 1l3.1 7.3 7.9.7-6 5.2 1.8 7.8L12 18l-6.8 4 1.8-7.8-6-5.2 7.9-.7z'/%3E%3C/svg%3E") no-repeat center/contain}
-  @media(max-width:760px){.stars polygon:nth-child(5){translate:41px -27px}}          /* smartphone: the yellow star under the title: about 60 px to the right and up to the top edge (the picture is scaled by about 1.5, so 41 and -27 units) */
+  @media(max-width:760px){.stars polygon:nth-child(5){translate:68px -27px}}          /* smartphone: the yellow star under the title: about 100 px to the right and up to the top edge (the picture is scaled by about 1.5, so 68 and -27 units) */
   @media(max-width:760px){.comet{opacity:.6}}          /* the comet is faded on the smartphone so that the text stays readable */
   @media(max-width:760px){.devices{height:300px}.dev.b{display:none}.dev.a{left:50%;margin-left:-40%;width:80%}}
 
